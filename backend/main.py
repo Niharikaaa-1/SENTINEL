@@ -24,6 +24,9 @@ app = FastAPI(
     title="SENTINEL API",
     description="Agentic AI Threat Detection and Response System",
     version="1.0.0",
+    telemetry={
+        "logs": False
+    }
 )
 
 
