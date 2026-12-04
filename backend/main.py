@@ -39,13 +39,6 @@ ALLOWED_ORIGINS = [
     "https://sentinel-frontend-one-opal.vercel.app",
 ]
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 # =====================================================
