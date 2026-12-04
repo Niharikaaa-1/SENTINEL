@@ -1,3 +1,4 @@
+
 import axios from "axios";
 
 // ==========================================
@@ -5,17 +6,36 @@ import axios from "axios";
 // ==========================================
 
 // Local development uses localhost.
-// Deployment will use the VITE_API_URL environment variable.
+// Production uses the Render backend URL
+// configured through Vercel environment variables.
+
 const BACKEND_URL = (
   import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
-).replace(/\/$/, "");
+).replace(/\/+$/, "");
 
 const API = axios.create({
   baseURL: BACKEND_URL,
   headers: {
     "Content-Type": "application/json",
   },
+  timeout: 30000,
 });
+
+// ==========================================
+// API ERROR HANDLING
+// ==========================================
+
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error(
+      "SENTINEL API Error:",
+      error.response?.data || error.message
+    );
+
+    return Promise.reject(error);
+  }
+);
 
 // ==========================================
 // BACKEND HEALTH CHECK
