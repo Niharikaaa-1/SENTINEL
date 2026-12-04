@@ -229,3 +229,15 @@ def response_decision(request: ResponseDecisionRequest):
             status_code=500,
             detail="Unable to process the analyst decision.",
         )
+
+# =====================================================
+# GLOBAL CORS CONFIGURATION
+# =====================================================
+
+app = CORSMiddleware(
+    app=app,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
