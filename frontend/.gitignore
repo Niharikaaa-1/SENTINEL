@@ -1,0 +1,81 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+
+.env
+key.env
+
+backend/.env
+backend/key.env
+
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+**/.env
+**/.env.*
+**/key.env
+
+!.env.example
+!**/.env.example
+
+# Python virtual environments
+.venv/
+.venv*
+venv/
+env/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+build/
+frontend/dist/
+
+# SQLite databases and database backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+
+# Local database storage
+backend/data/
+
+# Logs
+*.log
+logs/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Sensitive certificates and keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local Python packaging
+*.egg-info/
+wheels/

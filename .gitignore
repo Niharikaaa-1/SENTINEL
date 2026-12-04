@@ -1,0 +1,82 @@
+
+# ==========================================
+# SENTINEL ROOT GITIGNORE
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+key.env
+**/key.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python virtual environments
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+
+# Python cache and testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+**/dist/
+**/build/
+
+# SQLite databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+backend/data/
+
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python packaging
+*.egg-info/
+wheels/
+
+# Local diagnostic scripts
+backend/inspect_model.py
+backend/inspect_model_details.py
+backend/test_groq.py
+backend/test_investigation.py
+backend/test_ml_service.py
+backend/services/response_test_service.py
+# Unused root-level Node files
+/package.json
+/package-lock.json
