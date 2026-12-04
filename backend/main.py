@@ -20,21 +20,25 @@ from services.investigation_service import (
 # SENTINEL APPLICATION
 # =====================================================
 
-
 app = FastAPI(
     title="SENTINEL API",
     description="Agentic AI Threat Detection and Response System",
     version="1.0.0",
-    telemetry={
-        "logs": False,
-    },
 )
 
 
+# =====================================================
+# CORS CONFIGURATION
+# =====================================================
+
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "https://sentinel-frontend-one-opal.vercel.app",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
