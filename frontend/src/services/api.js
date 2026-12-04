@@ -9,8 +9,12 @@ import axios from "axios";
 // Production uses the Render backend URL
 // configured through Vercel environment variables.
 
+const DEFAULT_BACKEND_URL = import.meta.env.PROD
+  ? "https://sentinel-gj5l.onrender.com"
+  : "http://127.0.0.1:8000";
+
 const BACKEND_URL = (
-  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+  import.meta.env.VITE_API_URL || DEFAULT_BACKEND_URL
 ).replace(/\/+$/, "");
 
 const API = axios.create({
